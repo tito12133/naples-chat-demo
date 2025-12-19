@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Naples AI Guide</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 0;
+    }
+    .chat-container {
+      max-width: 600px;
+      margin: 40px auto;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    .header {
+      background: #0a2540;
+      color: white;
+      padding: 16px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .messages {
+      padding: 16px;
+      height: 400px;
+      overflow-y: auto;
+      font-size: 14px;
+    }
+    .input-area {
+      display: flex;
+      border-top: 1px solid #ddd;
+    }
+    input {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      font-size: 14px;
+    }
+    button {
+      padding: 12px 18px;
+      background: #0a2540;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #163b5f;
+    }
+  </style>
+</head>
+<body>
+
+<div class="chat-container">
+  <div class="header">Naples AI Concierge</div>
+  <div class="messages" id="messages">
+    <div><strong>AI:</strong> Welcome! Ask me about restaurants, hotels, weather, or things to do in Naples.</div>
+  </div>
+  <div class="input-area">
+    <input type="text" id="userInput" placeholder="Ask me anything..." />
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<script>
+  function sendMessage() {
+    const input = document.getElementById("userInput");
+    const messages = document.getElementById("messages");
+    const text = input.value.trim();
+    if (!text) return;
+
+    messages.innerHTML += `<div><strong>You:</strong> ${text}</div>`;
+    messages.innerHTML += `<div><strong>AI:</strong> I'm currently in demo mode. Backend coming next.</div>`;
+    input.value = "";
+    messages.scrollTop = messages.scrollHeight;
+  }
+</script>
+
+</body>
+</html>
